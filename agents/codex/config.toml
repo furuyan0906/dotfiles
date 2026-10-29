@@ -1,0 +1,43 @@
+# ~/.codex/config.toml
+
+personality = "pragmatic"
+model = "gpt-6.1-sol"
+model_reasoning_effort = "medium"
+model_verbosity = "medium"
+
+approval_policy = "on-request"
+sandbox_mode = "workspace-write"
+web_search = "cached"
+
+[sandbox_workspace_write]
+network_access = false
+
+project_doc_fallback_filenames = ["TEAM_GUIDE.md", ".agents.md"]
+project_doc_max_bytes = 65536
+
+[history]
+persistence = "save-all"
+max_bytes = 104857600
+
+[plugins."github@openai-curated"]
+enabled = true
+
+[tui]
+vim_mode_default = true
+
+status_line = [
+  "model-with-reasoning",
+  "current-dir",
+  "git-branch",
+  "context-remaining",
+  "five-hour-limit",
+  "weekly-limit",
+  "fast-mode",
+]
+status_line_use_colors = true
+
+[tui.keymap.editor]
+
+# ---
+# 以下は環境固有の内容を追記する
+

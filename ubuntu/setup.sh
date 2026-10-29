@@ -431,6 +431,54 @@ function install_glslViewer () {
     popd
 }
 
+function install_agents () {
+    local DOTFILES_TOP_DIR=$(cd $(dirname ${BASH_SOURCE:-$0})/..; pwd)
+
+    # Cluade Code
+
+    local work_dir="${HOME}/.claude"
+
+    curl -fsSL https://claude.ai/install.sh | bash
+
+    if [ ! -e "${work_dir}" ];
+    then
+        mkdir -p "${work_dir}"
+    fi
+
+    pushd "${work_dir}"
+
+    ln -sf "${DOTFILES_TOP_DIR}/agents/claude/CLAUDE.md" "CLAUDE.md"
+    git clone "git@github.com:furuyan0906/claude-code-skills.git" "skills"
+
+    popd
+
+    # Codex CLI
+
+    work_dir="${HOME}/.codex"
+
+    curl -fsSL https://chatgpt.com/codex/install.sh | sh
+
+    if [ ! -e "${work_dir}" ];
+    then
+        mkdir -p "${work_dir}"
+    fi
+
+    pushd "${work_dir}"
+
+    ln -sf "${DOTFILES_TOP_DIR}/agents/codex/AGENTS.md" "AGENTS.md"
+    ln -sf "${DOTFILES_TOP_DIR}/agents/codex/config.toml" "config.toml"
+
+    mkdir -p "${work_dir}/skills"
+    if [ -d "${DOTFILES_TOP_DIR}/agents/codex/skills" ]; then
+        for local skill in "${DOTFILES_TOP_DIR}"/agents/codex/skills/*/; do
+            [ -d "${skill}" ] || continue
+            ln -sfn "${skill%/}" "${work_dir}/skills/$(basename "${skill}")"
+        done
+    fi
+
+    popd
+}
+
 
 ### ----- MAIN -----
 
@@ -457,6 +505,7 @@ function main() {
         setup_neovim
         setup_ssh
         switch2zsh
+        install_agents
     elif [ $# -eq 2 ];
     then
         if [ $1 = "install" ];
@@ -500,6 +549,10 @@ function main() {
             if [ $2 = "glslViewer" ];
             then
                 install_glslViewer "${WORK_DIR}"
+            fi
+            if [ $2 = "agents" ];
+            then
+                install_agents "${WORK_DIR}"
             fi
         elif [ $1 = "setup" ];
         then
