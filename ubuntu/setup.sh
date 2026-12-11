@@ -448,6 +448,8 @@ function install_agents () {
     pushd "${work_dir}"
 
     ln -sf "${DOTFILES_TOP_DIR}/agents/claude/CLAUDE.md" "CLAUDE.md"
+    "${DOTFILES_TOP_DIR}/agents/claude/update_settings_json.sh"
+
     git clone "git@github.com:furuyan0906/claude-code-skills.git" "skills"
 
     popd

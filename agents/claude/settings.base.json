@@ -1,0 +1,27 @@
+{
+  "hooks": {
+      "PreToolUse": [
+          {
+              "matcher": "Read|Edit|Write|Glob|Grep|Bash",
+              "hooks": [
+                  {
+                    "type": "command",
+                    "command": "bash \"${HOME}/.claude/skills/anchor-path/scripts/hook_anchor_redirect.sh\" --dir docs/claude",
+                    "timeout": 10
+                  }
+              ]
+          }
+      ],
+    "SessionStart": [
+        {
+            "hooks": [
+                {
+                    "type":"command",
+                    "command":"bash \"${HOME}/.claude/skills/session-handoff/scripts/hook_session_info.sh\"",
+                    "timeout":10
+                }
+            ]
+        }
+    ]
+  }
+}
